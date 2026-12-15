@@ -1,5 +1,7 @@
 # Agent Prompt Architect
 
+![Agent Prompt Architect — Intent-Driven Prompt Engineering for AI Agents, by Abdulaziz Atia Alkhazendar](assets/cover.jpg)
+
 **Turn vague requests into clear, actionable prompts for AI agents.**
 
 ![Version](https://img.shields.io/badge/version-2.1.0-blue) ![License](https://img.shields.io/badge/license-CC%20BY%204.0-green) ![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-purple)
@@ -43,18 +45,18 @@ The intent gate has three modes: **CLARIFY** (ask and wait), **READY** (draft wh
 
 ## Quick start
 
-[Download the standalone skill ZIP](downloads/agent-prompt-architect-v2.1.0.zip?raw=true). The archive contains the original `agent-prompt-architect/` directory. You can also clone or download this repository and use that directory directly.
+[Download the standalone skill ZIP](downloads/agent-prompt-architect-v2.1.0.zip?raw=true). The archive contains the `agent-prompt-architect/` directory with the original skill instructions and updated installation documentation. You can also clone or download this repository and use that directory directly.
 
 | Host | Install | Invoke |
 | --- | --- | --- |
 | ChatGPT | On supported accounts, open [Skills](https://chatgpt.com/skills), choose **Add → Upload from your computer**, then upload the standalone ZIP. | Select `@agent-prompt-architect` if listed, or ask naturally. |
-| Codex | Copy the skill directory to `.agents/skills/` in your project. For other scopes, consult the official guide. | `$agent-prompt-architect` |
+| Codex | Copy the skill directory to `~/.agents/skills/` for personal use or `.agents/skills/` inside a project for project-scoped use. | `$agent-prompt-architect` |
 | Claude Code | Copy the skill directory to `~/.claude/skills/` for personal use or `.claude/skills/` for a project. | `/agent-prompt-architect` |
 | Other agents | If native Agent Skills are supported, install the directory according to the host's docs. Otherwise supply `SKILL.md` as reusable instructions and provide its referenced files when needed. | Host-dependent. |
 
 Keep the folder name, `SKILL.md`, `assets/`, `references/` and license together. If the skill does not appear, check installation paths and reload the session. Standalone skill availability differs by platform and account; the skill does not grant tools or execution permissions.
 
-Official setup guides: [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Codex](https://learn.chatgpt.com/docs/build-skills) · [Claude Code](https://code.claude.com/docs/en/skills) · [Agent Skills specification](https://agentskills.io/specification).
+Official setup guides: [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) · [Codex installation paths](https://developers.openai.com/api/reference/cli) · [Claude Code](https://code.claude.com/docs/en/skills) · [Agent Skills specification](https://agentskills.io/specification).
 
 ## Example
 
@@ -74,6 +76,43 @@ The skill should wait for answers before producing a final prompt when those dec
 
 The skill should draft directly, without repeating questions already answered or requiring unnecessary tools. These are expected behaviors, not measured model results.
 
+## Before & after
+
+The following is an illustrative walkthrough, not a measured benchmark.
+
+**Before — a vague task prompt**
+
+> Audit my software project's architecture and find problems.
+
+The objective is broad, the agent's permissions are unclear, and the desired report is unspecified.
+
+**Clarification — Agent Prompt Architect asks first**
+
+> Is this a read-only investigation or may the agent make changes? Should it focus on a particular architectural concern? What evidence and deliverables do you need?
+
+Suppose the user confirms a read-only audit of maintainability, reliability, and security, with quality prioritized over speed and an evidence-backed report.
+
+**After — an outcome-oriented prompt**
+
+```text
+Audit the architecture of the supplied repository to identify the most
+consequential maintainability, reliability, and security weaknesses.
+
+Do not modify source code or production systems. Inspect relevant
+implementation, configuration, and tests using authorized tools.
+
+Deliver a prioritized report with the implemented architecture,
+evidence-backed findings, affected files, impact, practical recommendations,
+and ways to verify proposed improvements. Distinguish confirmed findings
+from hypotheses and report any limitations in audit coverage.
+
+The audit is complete when each significant finding has supporting evidence,
+recommendations address demonstrated problems, and remaining uncertainties
+are explicit. Prioritize correctness and depth over speed.
+```
+
+The skill clarifies intent before drafting, limits scope to authorized work, sets verifiable acceptance criteria, and leaves investigation methods to the receiving agent.
+
 ## Repository layout
 
 ```text
@@ -82,6 +121,9 @@ The skill should draft directly, without repeating questions already answered or
 ├── LICENSE
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
+├── RELEASE-v2.1.0.md
+├── assets/
+│   └── cover.jpg
 ├── agent-prompt-architect/
 │   ├── SKILL.md
 │   ├── LICENSE
@@ -107,10 +149,22 @@ The [behavioral regression scenarios](agent-prompt-architect/references/behavior
 ### التثبيت
 
 1. [حمّل حزمة المهارة ZIP](downloads/agent-prompt-architect-v2.1.0.zip?raw=true).
-2. في ChatGPT، افتح [صفحة Skills](https://chatgpt.com/skills) وارفع الملف إن كان خيار الرفع متاحًا لحسابك. في Codex انسخ مجلد المهارة إلى `.agents/skills/` داخل مشروعك، وفي Claude Code إلى `.claude/skills/` داخل المشروع أو `~/.claude/skills/` للاستخدام الشخصي.
+2. في ChatGPT، افتح [صفحة Skills](https://chatgpt.com/skills) وارفع الملف إن كان خيار الرفع متاحًا لحسابك. في Codex انسخ مجلد المهارة إلى `~/.agents/skills/` للاستخدام الشخصي أو `.agents/skills/` داخل المشروع، وفي Claude Code إلى `.claude/skills/` داخل المشروع أو `~/.claude/skills/` للاستخدام الشخصي.
 3. استدعِ المهارة حسب المنصة: `@agent-prompt-architect` أو `$agent-prompt-architect` أو `/agent-prompt-architect`.
 
 جرّب: «بدي تكتبلي برومبت لوكيل يحلل المشروع معمارياً بدون تعديل الكود». إذا لم تكن قرارات التدقيق المهمة واضحة، يُتوقع أن تستوضح المهارة المطلوب قبل الصياغة.
+
+## Inspiration & references
+
+Agent Prompt Architect is an independent, model-agnostic project inspired by an Arabic infographic summarizing modern agentic prompting practices and by related guidance in Anthropic's Claude documentation. The eight principles are an adapted synthesis, not an official Anthropic standard called "Claude Prompting 2.0". The intent gate, clarification workflow, target-agent adaptation, quality audit and evaluation scenarios are design additions in this project.
+
+- [Anthropic — Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+- [Anthropic — Effort](https://platform.claude.com/docs/en/build-with-claude/effort)
+- [Anthropic — Equipping agents for the real world with Agent Skills](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills)
+- [Agent Skills — Open specification](https://agentskills.io/specification)
+- [OpenAI — Installation paths for agent skills](https://developers.openai.com/api/reference/cli)
+
+The project is not affiliated with or endorsed by Anthropic, OpenAI, or any other AI provider.
 
 ## Author and license
 
