@@ -1,0 +1,10 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+# Local credentials and private environment files
+.env
+.env.*
+!.env.example
